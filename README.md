@@ -168,8 +168,8 @@ On startup the app creates the database tables, starts the shared HTTP client, a
 - [x] Per-user locking
 - [x] Rolling summary (every 20 messages) with Redis cache and PostgreSQL storage
 - [x] Background archiving to PostgreSQL
-- [ ] Long-term memory: durable facts extracted into the `memories` table
-- [ ] Episode digests: structured record per 20-message chunk (mood estimate, themes, wellbeing areas)
+- [x] Long-term memory: durable facts extracted into the `memories` table
+- [x] Episode digests: structured record per 20-message chunk (mood estimate, themes, wellbeing areas)
 - [ ] PHQ-9 and GAD-7 screening questionnaires with crisis handling
 - [ ] Opt-in "reflection report" as a PDF, built from summaries, memories, and questionnaire results (no diagnosis)
 - [ ] `/forget` command to delete all of a user's data
