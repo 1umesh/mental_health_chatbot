@@ -10,7 +10,7 @@ from auth import hash_password,verify_password,create_token,verify_token
 from fastapi.security import OAuth2PasswordBearer
 from jwt import InvalidTokenError
 
-from services.telegram import send_message,set_webhook,send_typing
+from services.telegram import send_message,send_typing,send_pdf
 
 from llm.chat import generate_response
 from llm.intent import intent_check
@@ -23,6 +23,7 @@ import time
 from fastapi import BackgroundTasks
 from services.memory import archive_task
 from services.summary import summary_task,get_summary
+from llm.make_report import build_and_send_report
 
 import logging
 logger=logging.getLogger(__name__)
@@ -168,6 +169,13 @@ async def tele_hook(request:Request,background: BackgroundTasks):
     token=await acquire_lock(user_id); lap("lock")
     if not token:
         return {"ok":True}
+    if user_text=="/report":
+        try:
+            pdf=await build_and_send_report(user_id,first_name); lap("get pdf")
+            await send_pdf(chat_id=chat_id, pdf_bytes=pdf); lap("sending pdf")
+        except Exception as e:
+            return e
+        return {"status": "received"}
     reply=None
     try:
         if chat_id and user_text:

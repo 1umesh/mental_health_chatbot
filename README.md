@@ -170,7 +170,6 @@ On startup the app creates the database tables, starts the shared HTTP client, a
 - [x] Background archiving to PostgreSQL
 - [x] Long-term memory: durable facts extracted into the `memories` table
 - [x] Episode digests: structured record per 20-message chunk (mood estimate, themes, wellbeing areas)
-- [ ] PHQ-9 and GAD-7 screening questionnaires with crisis handling
 - [ ] Opt-in "reflection report" as a PDF, built from summaries, memories, and questionnaire results (no diagnosis)
 - [ ] `/forget` command to delete all of a user's data
 - [ ] Alembic migrations
@@ -182,3 +181,9 @@ This project is for supportive conversation and self-reflection only. It is not 
 ## License
 
 Add your license here (for example MIT).
+
+## daily logs
+
+making report takes 12 secs
+and sending it takes 1.2 secs
+

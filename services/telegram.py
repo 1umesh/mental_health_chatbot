@@ -1,5 +1,7 @@
 import httpx,os
 from dotenv import load_dotenv
+from io import BytesIO
+
 load_dotenv()
 token=os.getenv("TELEGRAM_BOT_TOKEN")
 
@@ -55,4 +57,19 @@ async def send_typing(user_id:int):
         )
     except Exception:
         pass
+async def send_pdf(chat_id: int, pdf_bytes: BytesIO):
+    url = f"https://api.telegram.org/bot{token}/sendDocument"
+    async with httpx.AsyncClient() as client:
+        response = await client.post(
+            url,
+            data={"chat_id": chat_id},
+            files={
+                "document": (
+                    "conversation_report.pdf",
+                    pdf_bytes,
+                    "application/pdf"
+                )
+            }
+        )
+    return response.json()
 

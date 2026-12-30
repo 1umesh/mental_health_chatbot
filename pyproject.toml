@@ -19,6 +19,7 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "python-telegram-bot>=22.8",
     "redis>=8.2.1",
+    "reportlab>=5.2.0",
     "sqlalchemy>=2.1.10",
 ]
 
